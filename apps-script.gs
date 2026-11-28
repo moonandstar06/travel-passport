@@ -1,6 +1,6 @@
 /**
  * Travel Personality Passport — stamp wall backend.
- * 1. Create a new Google Sheet, then Extensions → Apps Script.
+ * 1. Works from a Google Sheet (Extensions → Apps Script) or standalone at script.google.com.
  * 2. Replace everything in Code.gs with this file and click Save.
  * 3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
  * 4. Copy the web app URL (ends in /exec) and paste it into API in index.html.
@@ -8,8 +8,20 @@
 const SHEET = 'wall';
 const COLS = ['id','name','type','second','group','tier','len','dist','sc','createdAt','token'];
 
+function book_() {
+  const active = SpreadsheetApp.getActive();
+  if (active) return active;
+  // Standalone script: create (once) and reuse a sheet called "Travel Passport Wall" in your Drive.
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  const ss = SpreadsheetApp.create('Travel Passport Wall');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
 function sheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book_();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(COLS); sh.setFrozenRows(1); }
   return sh;
