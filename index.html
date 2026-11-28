@@ -417,7 +417,7 @@ function renderResult(r,anim){
 }
 
 /* shared wall: Google Apps Script backend */
-const API=''; // paste your Apps Script web app URL here (ends in /exec)
+const API='https://script.google.com/macros/s/AKfycbwJq5HF0IeFZkSJaDtL61avQZN0874Cwv10a-l7rglDYZIcCvIlEnD9CKCfYfeZS2ud/exec'; // paste your Apps Script web app URL here (ends in /exec)
 let rows=[],sel=new Set(),ready=false,poll=null;
 const mine=()=>store.get('tpp_mine')||{};
 const tok=()=>{let t=store.get('tpp_tok');if(!t){t=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('tpp_tok',t)}return t};
