@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Personality Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a keepsake — every answer feels like a stamp landing.
+   IDEA: an old passport booklet: oxblood cover, guilloche security pages, inked visa stamps.
+   PICTURE: the booklet itself; each personality is a hand-inked rubber stamp; the result is a visa page with an MRZ strip.
+   COLOUR and TYPE: oxblood cover + gold foil, sage security paper, stamp inks red/violet/blue/green. DM Serif Display + Karla, Space Mono only for the MRZ.
+   LAYOUT: one centred booklet page on a full-bleed cover field; stacked single column on phones. */
+:root{color-scheme:light dark;
+--cover:light-dark(#5a1822,#2a0c12);--gold:light-dark(#d4ad5a,#c9a24a);
+--paper:light-dark(#eaf0e6,#17221e);--paper2:light-dark(#dfe8db,#1e2b26);
+--ink:light-dark(#1c2a33,#e6ece4);--soft:light-dark(#4f5f66,#a9b8b0);
+--line:light-dark(#b9cbbd,#33473f);--guil:light-dark(#7fa496,#3f6457);
+--red:light-dark(#b8322a,#e3675c);--vio:light-dark(#57479a,#a597ea);--blu:light-dark(#2a5b8a,#7fb0e0);--grn:light-dark(#2f6b4f,#79c29c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cover);color:var(--ink);font:16.5px/1.55 Karla,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.07),transparent 50%),radial-gradient(circle at 90% 100%,rgba(0,0,0,.25),transparent 55%)}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px) 48px}
+.book{position:relative;background:var(--paper);border-radius:6px 18px 18px 6px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 14px 0 18px -12px rgba(0,0,0,.28);overflow:hidden;min-height:620px}
+.book::before{content:"";position:absolute;inset:0;background:var(--guilloche);opacity:.55;pointer-events:none}
+.book>section{position:relative;padding:clamp(22px,5vw,52px)}
+.hidden{display:none!important}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.6vw,40px)}h3{font-size:21px}
+p{margin:0}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+button,input{font:inherit;color:inherit}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--cover);color:#f7ecd6;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* cover */
+#cover{background:var(--cover);color:#f4e7cc;text-align:center;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#cover::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(212,173,90,.45);border-radius:6px 12px 12px 6px;pointer-events:none}
+.emblem{width:min(210px,52vw);color:var(--gold);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.foil{font-family:"DM Serif Display",serif;color:var(--gold);letter-spacing:.02em}
+#cover h1{color:var(--gold);font-size:clamp(36px,7vw,54px)}
+#cover .sub{max-width:440px;color:#e9d9b8;opacity:.9}
+.namebox{display:flex;flex-direction:column;gap:6px;width:min(340px,100%);text-align:left;position:relative;z-index:1}
+.namebox label{font-size:14px;color:#e9d9b8}
+.namebox input{height:50px;border-radius:10px;border:1.5px solid rgba(212,173,90,.6);background:rgba(0,0,0,.18);padding:0 14px;font-size:17px;color:#fff}
+.namebox input::placeholder{color:rgba(255,255,255,.45)}
+#cover .btn{background:var(--gold);color:#3a0f16;position:relative;z-index:1}
+#cover .link{background:none;border:0;color:#e9d9b8;text-decoration:underline;cursor:pointer;min-height:44px;position:relative;z-index:1}
+/* page header */
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:14px;color:var(--soft)}
+.pageno{font-family:"DM Serif Display",serif;font-size:18px;color:var(--ink)}
+.track{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-bottom:28px}
+.track i{height:8px;border-radius:4px;background:var(--line)}
+.track i.on{background:var(--red)}
+.track i.now{background:var(--gold)}
+.qtext{font-size:clamp(27px,4.8vw,40px);margin-bottom:8px}
+.qhint{margin-bottom:24px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative;text-align:left;min-height:96px;padding:16px 18px 16px 58px;border-radius:12px;background:var(--paper2);border:1.5px dashed var(--line);cursor:pointer;transition:border-color .2s,transform .15s;line-height:1.35}
+.opt:hover{border-color:var(--guil);transform:translateY(-2px)}
+.opt b{display:block;font-size:17px;margin-bottom:3px}
+.opt span{font-size:14.5px;color:var(--soft)}
+.opt .let{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--guil);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:17px}
+.opt.picked{border-style:solid;border-color:var(--red)}
+.opt.picked .let{background:var(--red);border-color:var(--red);color:#fff}
+.opt .mini{position:absolute;right:8px;bottom:6px;width:58px;color:var(--red);opacity:0;transform:scale(1.8) rotate(-20deg)}
+.opt.picked .mini{animation:thud .35s ease-out forwards}
+@keyframes thud{to{opacity:.85;transform:scale(1) rotate(-12deg)}}
+.qnav{display:flex;justify-content:space-between;margin-top:22px}
+/* result */
+.visa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,4vw,36px);align-items:center;margin-bottom:28px}
+.bigstamp{width:100%;max-width:330px;justify-self:center;transform:rotate(-8deg)}
+.bigstamp.anim{animation:land .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes land{from{opacity:0;transform:scale(2.2) rotate(-24deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}
+.kicker{font-size:14px;color:var(--soft);margin-bottom:6px}
+.tag{font-family:"DM Serif Display",serif;font-style:italic;font-size:21px;margin:10px 0 12px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0}
+.fact{background:var(--paper);padding:14px 16px}
+.fact .k{font-size:13px;color:var(--soft)}
+.fact .v{font-family:"DM Serif Display",serif;font-size:22px;line-height:1.15;white-space:nowrap}
+.fact .v2{font-size:14px;color:var(--soft)}
+.fact.wide{grid-column:1/-1}
+.mix{display:grid;gap:8px;margin:12px 0 4px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px}
+.bar .p{text-align:right;font-variant-numeric:tabular-nums}
+.dests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 26px}
+.dest{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper2)}
+.dest .lvl{font-size:13px;color:var(--soft)}
+.dest h3{margin:4px 0 6px}
+.dest p{font-size:14.5px}
+.dest.top{border-color:var(--red)}
+.loves{margin:10px 0 0;padding-left:1.1em}
+.loves li{margin:3px 0}
+.mrz{margin-top:30px;padding:14px 16px;background:var(--paper2);border-top:1.5px dashed var(--line);font:13px/1.6 "Space Mono",monospace;letter-spacing:.12em;overflow-wrap:anywhere;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{font-size:14px;color:var(--soft);margin-top:10px;min-height:1.4em}
+/* wall */
+.walltop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--paper2);display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer}
+.card.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.card svg{width:64px}
+.card .n{font-family:"DM Serif Display",serif;font-size:19px;line-height:1.1}
+.card .d{font-size:13.5px;color:var(--soft)}
+.card .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px;border-radius:50%}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:var(--soft)}
+.together{margin-top:22px;padding:18px;border-radius:12px;border:1.5px solid var(--gold);background:var(--paper2)}
+.together h3{margin-bottom:6px}
+@media(max-width:600px){
+.opts,.dests{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:0}
+.visa{grid-template-columns:minmax(0,1fr)}
+.bigstamp{max-width:240px}
+.facts{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em}
+.fact .v{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="book" id="book">
+
+<section id="cover">
+  <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+    <circle cx="100" cy="100" r="86" stroke-width="1.4"/><circle cx="100" cy="100" r="80" stroke-dasharray="2 5"/>
+    <circle cx="100" cy="100" r="56"/><ellipse cx="100" cy="100" rx="24" ry="56"/><ellipse cx="100" cy="100" rx="45" ry="56"/>
+    <path d="M44 100h112M50 72h100M50 128h100"/>
+    <path d="M128 40c18 8 30 20 36 34" stroke-width="1.6"/>
+    <path d="M160 64l10 4-4 10-3-7z" fill="currentColor" stroke="none"/>
+    <path d="M100 160l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="currentColor" stroke="none"/>
+  </svg>
+  <p class="foil" style="font-size:15px">Republic of Wanderlust</p>
+  <h1>Travel Personality Passport</h1>
+  <p class="sub">Twenty quick questions. One stamp that tells you how you love to travel, who to bring, what it might cost and where to go first.</p>
+  <div class="namebox">
+    <label for="nm">Whose passport is this?</label>
+    <input id="nm" maxlength="30" placeholder="Type your name" autocomplete="off">
+  </div>
+  <button class="btn" id="start">Open my passport →</button>
+  <button class="link" id="toWall1">See the stamp wall</button>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="pagehead"><span class="pageno" id="pno">Page 1 of 20</span><span id="who"></span></div>
+  <div class="track" id="track"></div>
+  <h2 class="qtext" id="qtext"></h2>
+  <p class="qhint muted" id="qhint"></p>
+  <div class="opts" id="opts"></div>
+  <div class="qnav"><button class="btn ghost" id="back">← Back</button><button class="btn ghost" id="quit">Close passport</button></div>
+</section>
+
+<section id="result" class="hidden"></section>
+
+<section id="wall" class="hidden">
+  <div class="walltop">
+    <div><p class="kicker">Shared passports</p><h2>The stamp wall</h2>
+    <p class="muted small" style="margin-top:6px">Only results people chose to share appear here. It refreshes on its own. Tap two or more to find a trip that fits everyone.</p></div>
+    <div class="row"><button class="btn ghost" id="wallBack">← Back</button><button class="btn" id="wallTake">Take the quiz</button></div>
+  </div>
+  <div id="wallList"><div class="empty">Opening the wall…</div></div>
+  <div id="together"></div>
+</section>
+
+</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FX=58; // ₱ per US$, rough planning rate
+
+/* guilloche background */
+{const g=[];for(let i=0;i<14;i++){const r=40+i*7;g.push(`<ellipse cx='120' cy='120' rx='${r}' ry='${r*.55}' transform='rotate(${i*13} 120 120)'/>`)}
+const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%237fa496' stroke-width='.6' opacity='.5'>${g.join('')}</svg>`;
+document.documentElement.style.setProperty('--guilloche',`url("data:image/svg+xml,${svg.replace(/#/g,'%23').replace(/"/g,"'")}") center/240px`);}
+
+const TYPES={
+E:{name:'The Trailblazer',ink:'red',glyph:'compass',tag:'Off the map is where the story starts.',
+blurb:'You travel to feel alive. Plans are suggestions, detours are the point, and the best night of the trip is usually the one nobody planned. You come home with scuffed shoes and stories other people retell.',
+loves:['Unmarked trails, scooters and back roads','Places most people skip','A little uncertainty, and the thrill that comes with it'],
+tip:'Book only the first two nights and the flight home. Leave the middle open.',
+dest:[['Siargao','Surf breaks, island-hopping and a laid-back crowd.'],['Batanes','Wind-swept cliffs and stone houses at the edge of the country.'],
+['Ha Giang, Vietnam','One of Asia\'s great motorbike loops, through limestone mountains.'],['Taiwan\'s east coast','Taroko Gorge, cliff roads and hot springs, easy by train.'],
+['Annapurna, Nepal','Tea-house trekking with Himalayan sunrises.'],['Tasmania, Australia','Wild coast, empty roads and long hikes.'],
+['Iceland','Glaciers, volcanoes and a ring road made for road trips.'],['Patagonia','Granite peaks and big skies at the end of the world.']]},
+C:{name:'The Culture Seeker',ink:'blu',glyph:'temple',tag:'Every street has a story, and you want to hear it.',
+blurb:'You travel to understand. Old towns, museums, ruins and the people who keep traditions alive pull you in. You read the plaque, ask the guide one more question and leave knowing a place, not just having seen it.',
+loves:['Heritage towns and ancient sites','Local guides, crafts and festivals','Slow walks with a sense of history'],
+tip:'Hire a local guide on day one. Everything after makes more sense.',
+dest:[['Vigan & Ilocos','Cobblestone streets, Spanish-era houses and empanada stalls.'],['Iloilo','Grand old churches, heritage mansions and slow food.'],
+['Kyoto, Japan','Temples, tea houses and lantern-lit lanes.'],['Siem Reap, Cambodia','Sunrise at Angkor Wat and a temple for every day.'],
+['Rajasthan, India','Forts, palaces and colour in every market.'],['Samarkand, Uzbekistan','Silk Road domes in impossible blues.'],
+['Rome, Italy','Three thousand years of history to walk through.'],['Istanbul, Türkiye','Where two continents and empires meet.']]},
+B:{name:'The Island Drifter',ink:'blu',glyph:'wave',tag:'Your itinerary is the tide schedule.',
+blurb:'You travel to exhale. Warm water, soft sand and nowhere to be. You notice when the light changes, know the best spot for sunset, and count a day with nothing on it as a day well spent.',
+loves:['Beaches, lagoons and boat days','Long lunches and early nights','A view of the water from bed'],
+tip:'Pick one base and stay. Changing hotels steals beach days.',
+dest:[['El Nido, Palawan','Limestone lagoons and island-hopping boats.'],['Siquijor','Quiet beaches, waterfalls and old-island calm.'],
+['Bali, Indonesia','Beach clubs, rice fields and sunset temples.'],['Krabi, Thailand','Long-tail boats, cliffs and turquoise bays.'],
+['The Maldives','Overwater stays and the clearest water you\'ll ever see.'],['Whitsundays, Australia','White silica sand and reef sailing.'],
+['Maui, Hawaii','Beaches, road-to-Hana drives and whale season.'],['Santorini, Greece','Whitewashed cliffs and Aegean sunsets.']]},
+L:{name:'The Connoisseur',ink:'vio',glyph:'gem',tag:'Life\'s short. Upgrade the room.',
+blurb:'You travel to be treated well, and you know good when you see it. Thread counts, tasting menus, private transfers and the hotel with the right view matter to you. Fewer places, done beautifully.',
+loves:['Boutique and five-star stays','Spas, fine dining and private tours','Seamless logistics, zero stress'],
+tip:'Spend on the hotel and transfers. They shape every hour of the trip.',
+dest:[['Private-island resorts, Palawan','Barefoot luxury with a beach almost to yourself.'],['Boracay\'s quiet north end','Five-star stays away from the crowds.'],
+['Tokyo & a Hakone ryokan','City polish, then hot springs and kaiseki dinners.'],['Singapore','Effortless, spotless, and superb hotels and food.'],
+['The Maldives','Overwater villas and private sandbanks.'],['Sydney, Australia','Harbour views, fine dining, wine country nearby.'],
+['Paris, France','Grand hotels, patisseries and the art of slowing down.'],['Amalfi Coast, Italy','Cliffside hotels and long lunches by the sea.']]},
+F:{name:'The Food Hunter',ink:'red',glyph:'bowl',tag:'You plan the trip around the next meal.',
+blurb:'You travel by taste. Markets, street stalls, grandmother recipes and the restaurant the locals argue about. You remember places by what you ate there, and you always know where breakfast is.',
+loves:['Night markets and street-food crawls','Cooking classes and food tours','The one dish a place is famous for'],
+tip:'Eat where the queue is local, and book one cooking class early in the trip.',
+dest:[['Pampanga','The country\'s culinary capital: sisig, tocino and kakanin.'],['Cebu','Lechon, seafood and island day trips.'],
+['Osaka, Japan','Japan\'s kitchen: takoyaki, okonomiyaki, Dotonbori nights.'],['Taipei, Taiwan','Night markets, beef noodle soup and bubble tea at the source.'],
+['Penang & Kuala Lumpur','Hawker heaven, from char kway teow to nasi lemak.'],['Melbourne, Australia','Laneway cafés and one of the world\'s great food scenes.'],
+['Lisbon, Portugal','Pastéis de nata, grilled sardines and cheap, great wine.'],['Mexico City','Tacos al pastor, markets and world-class kitchens.']]},
+U:{name:'The City Spark',ink:'vio',glyph:'city',tag:'Bright lights, big plans, no curfew.',
+blurb:'You travel for energy. Skylines, shopping streets, rooftop bars, concerts and the buzz of a city that never stops. You want the new opening, the best view and a full day that rolls into a fuller night.',
+loves:['Skylines, rooftops and nightlife','Shopping, design and live shows','Fast trains and walkable streets'],
+tip:'Stay central so you can drop bags mid-day and head back out at night.',
+dest:[['Cebu City & Mactan','City buzz with beaches 30 minutes away.'],['Baguio','Cool air, night markets and a lively café scene.'],
+['Seoul, South Korea','K-culture, late-night food and endless shopping.'],['Hong Kong','Harbour skyline, dim sum and nonstop energy.'],
+['Dubai, UAE','Record-breaking towers, malls and desert nights.'],['Sydney, Australia','Harbour city with beaches inside city limits.'],
+['New York City','The original city that never sleeps.'],['London, UK','Theatre, markets, museums and great pubs.']]},
+N:{name:'The Nature Pilgrim',ink:'grn',glyph:'mountain',tag:'The view at the top is your reward.',
+blurb:'You travel to feel small in a good way. Mountains, forests, lakes and clean air reset you. You wake early, go quiet at a lookout, and would trade a shopping day for one more trail.',
+loves:['Mountains, forests and cool air','Sunrise hikes and stargazing','Cabins and quiet lodges'],
+tip:'Go in shoulder season: fewer people, softer light, better prices.',
+dest:[['Sagada','Pine forests, caves and a sea of clouds at sunrise.'],['Batad & Banaue','Ancient rice terraces carved into the mountains.'],
+['Hokkaido, Japan','Lavender summers, powder-snow winters, hot springs year-round.'],['Jeju, South Korea','Volcano hikes, coastal trails and tangerine farms.'],
+['New Zealand South Island','Fjords, glaciers and the world\'s great walks.'],['Bhutan','Himalayan monasteries and mindful, uncrowded travel.'],
+['Swiss Alps','Scenic trains, lakes and peaks that look painted.'],['Banff, Canada','Turquoise lakes and Rocky Mountain trails.']]},
+M:{name:'The Memory Maker',ink:'grn',glyph:'balloon',tag:'The best trips are the ones everyone talks about after.',
+blurb:'You travel for the people you travel with. Shared laughs, theme parks, big dinners and photos everyone frames. You plan with everyone in mind, and you count success in inside jokes.',
+loves:['Theme parks and big group activities','Trips that work for every age','Long tables and group photos'],
+tip:'Plan one big "wow" day, then keep the rest flexible so nobody burns out.',
+dest:[['Bohol','Chocolate Hills, tarsiers, river cruises and beaches.'],['Boracay','Easy flights, soft sand and something for every age.'],
+['Osaka & Universal Studios Japan','Theme-park thrills plus great family food.'],['Singapore','Sentosa, Gardens by the Bay and easy logistics.'],
+['Gold Coast, Australia','Theme parks, beaches and wildlife.'],['Hong Kong & Macau','Disneyland, cable cars and dim sum feasts.'],
+['Orlando, USA','Theme-park capital of the world.'],['London & Paris','Two cities, one train, stories for everyone.']]}
+};
+const ORDER=['E','C','B','L','F','U','N','M'];
+
+const Q=[
+['Your first morning somewhere new. You\'re…',[['Up for a sunrise hike','to the best viewpoint',{N:2,E:1}],['Wandering the old quarter','coffee in hand',{C:2,F:1}],['Having a lazy breakfast','with an ocean view',{B:2,L:1}],['Queuing at the buzziest brunch spot','in the middle of town',{U:2,F:1}]]],
+['How much planning feels right?',[['Almost none','I\'ll figure it out there',{E:2}],['A tight itinerary','I want to see it all',{C:1,U:1}],['Just the hotel','and maybe a spa slot',{L:2,B:1}],['A shared plan','so everyone\'s happy',{M:2}]]],
+['Who\'s coming with you?',[['Just me','solo, on my own terms',{E:1}],['One special person','partner or best friend',{L:1}],['A small crew','3 to 5 people',{F:1,M:1}],['The whole gang','6 or more',{M:2}]],'group'],
+['What daily spend feels comfortable, per person?',[['Keep it lean','hostels, jeepneys, street food',{E:1,F:1}],['Comfortable','nice hotels, a few splurges',{C:1}],['Treat myself','boutique stays, good restaurants',{L:1}],['Only the best','five-star, private everything',{L:3}]],'tier'],
+['How long can you get away?',[['A long weekend','2 to 3 days',{U:1}],['Most of a week','4 to 6 days',{}],['A proper holiday','7 to 10 days',{C:1}],['Two weeks or more','the big one',{E:1}]],'len'],
+['How far are you willing to fly from Manila?',[['Stay in the Philippines','short local flights or drives',{B:1}],['A short hop in Asia','up to about 5 hours',{}],['Farther Asia or Australia','5 to 10 hours',{N:1}],['Anywhere on Earth','long-haul is fine',{E:1}]],'dist'],
+['Pick tonight\'s dinner.',[['A street-food crawl','ten small plates, ten stalls',{F:2,E:1}],['A chef\'s tasting menu','with wine pairing',{L:2,F:1}],['Barbecue on the beach','toes in the sand',{B:2}],['Dinner, then a rooftop bar','city lights below',{U:2}]]],
+['Your ideal weather?',[['Cool mountain air','sweater weather',{N:2}],['Crisp autumn','leaves and city strolls',{C:1,U:1}],['Doesn\'t matter','I\'ll adapt',{E:2}],['Sunshine and sea','the warmer the better',{B:2}]]],
+['A free afternoon. You choose…',[['A museum or ancient ruins','with a good guide',{C:2}],['A theme park','rides and parades',{M:2}],['Snorkeling or kayaking','out on the water',{B:1,E:1}],['A long spa treatment','do not disturb',{L:2}]]],
+['Where would you love to sleep?',[['A cabin in the woods','fire pit outside',{N:2,E:1}],['A heritage inn','creaky floors, full of history',{C:1,L:1}],['A beachfront villa','waves as an alarm',{B:2,L:1}],['A high-rise hotel','skyline from the bed',{U:2}]]],
+['Your travel pace?',[['Go, go, go','sleep when I\'m home',{U:1,E:1}],['Balanced','one big thing a day',{C:1,M:1}],['Slow and unhurried','no alarms',{B:1,N:1}],['Slow mornings, big nights','dinner reservations matter',{F:1,L:1}]]],
+['You get completely lost. You…',[['Love it','this is the adventure',{E:2}],['Ask a local','and get a food tip too',{F:2}],['Open the map','and get back on track',{C:1}],['Call a car','straight back to the hotel',{L:1,U:1}]]],
+['Pick a bucket-list moment.',[['Seeing the northern lights','from somewhere remote',{N:2,E:1}],['Eating at a legendary stall','the one with the queue',{F:2}],['Standing inside an ancient wonder','like Angkor or the Colosseum',{C:2}],['A private yacht at sunset','champagne included',{L:2,B:1}]]],
+['Your camera roll fills up with…',[['Landscapes','mountains, lakes, sky',{N:2}],['Street life','people, markets, signs',{C:1,F:1}],['Group photos','everyone squeezed in',{M:2}],['Outfits and skylines','golden-hour city shots',{U:2}]]],
+['After dark you\'d rather…',[['Sleep early','for tomorrow\'s sunrise',{N:2}],['Roam a night market','snacks in both hands',{F:2}],['Catch live music or a club','dance it out',{U:2}],['Stargaze on the beach','with the waves',{B:2}]]],
+['How do you feel about culture shock?',[['Bring it on','the stranger the better',{E:2,C:1}],['Love it, with a guide','learning as I go',{C:2}],['Prefer familiar comforts','easy and safe',{L:1,M:1}],['English-friendly cities','please',{U:1}]]],
+['The main goal of this trip?',[['To recharge','rest and reset',{B:2,L:1}],['To learn something','history, art, people',{C:2}],['To bond','time with my people',{M:2,F:1}],['To challenge myself','something I\'ve never done',{E:2,N:1}]]],
+['Favourite way to get around?',[['A road trip','windows down, playlist on',{M:1,N:1}],['Trains','scenic and on time',{C:1,U:1}],['Scooter or bike','wherever the road goes',{E:2}],['A private driver','door to door',{L:2}]]],
+['Pick a souvenir.',[['A handmade craft','from a local market',{C:2}],['Spices and snacks','to taste it again at home',{F:2}],['A photo from the summit','I earned it',{N:2,E:1}],['Something from a boutique','a little luxury',{L:1,U:2}]]],
+['Last one: pick your postcard.',[['Misty rice terraces','green steps into the clouds',{N:2}],['A neon street at night','buzzing and bright',{U:2}],['A turquoise lagoon','limestone cliffs all around',{B:2}],['An ancient temple','glowing at dawn',{C:2}]]]
+];
+
+const GROUP=[['Solo','Just you',[1,1]],['Duo','You plus one',[2,2]],['Small crew','3 to 5 people',[3,5]],['Big group','6 or more',[6,10]]];
+const TIER=[['Backpacker',[35,70]],['Comfort',[90,170]],['Boutique',[200,380]],['Luxe',[450,950]]];
+const LEN=[['Long weekend',[2,3]],['Short week',[4,6]],['Full holiday',[7,10]],['Grand journey',[12,16]]];
+const DIST=[['Philippines',[40,150]],['Nearby Asia',[180,450]],['Farther Asia & Australia',[400,900]],['Anywhere',[900,1900]]];
+const DLBL=['Close to home','Short hop','Farther afield','Long-haul'];
+
+/* stamp art */
+const GLYPH={
+compass:'<path d="M100 62l11 38-11 38-11-38z"/><circle cx="100" cy="100" r="5" fill="var(--paper)"/>',
+temple:'<path d="M64 88l36-22 36 22z"/><rect x="68" y="91" width="64" height="6"/><rect x="73" y="100" width="8" height="26"/><rect x="89" y="100" width="8" height="26"/><rect x="104" y="100" width="8" height="26"/><rect x="119" y="100" width="8" height="26"/><rect x="64" y="128" width="72" height="7"/>',
+wave:'<circle cx="100" cy="86" r="17"/><path d="M60 112c10-8 20-8 27 0s17 8 26 0 18-8 27 0v8c-9-8-18-8-27 0s-17 8-26 0-17-8-27 0z"/><path d="M66 128c9-6 17-6 23 0s15 6 22 0 16-6 23 0v6c-7-6-16-6-23 0s-15 6-22 0-14-6-23 0z"/>',
+gem:'<path d="M72 86l14-18h28l14 18-28 44z"/><path d="M72 86h56M86 68l14 62 14-62" stroke="var(--paper)" stroke-width="2.5" fill="none"/>',
+bowl:'<path d="M64 102h72c0 18-16 30-36 30s-36-12-36-30z"/><path d="M86 94c-6-8 6-12 0-22M100 94c-6-8 6-12 0-22M114 94c-6-8 6-12 0-22" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>',
+city:'<rect x="62" y="98" width="16" height="34"/><rect x="80" y="74" width="16" height="58"/><rect x="98" y="86" width="14" height="46"/><rect x="114" y="62" width="12" height="70"/><rect x="128" y="104" width="12" height="28"/><path d="M120 62v-10"stroke="currentColor" stroke-width="3"/>',
+mountain:'<path d="M58 132l28-46 14 20 18-32 26 58z"/><path d="M108 84l10-10 10 18-10-6z" fill="var(--paper)"/><circle cx="74" cy="76" r="8"/>',
+balloon:'<path d="M100 60c-20 0-32 15-32 32 0 18 18 28 26 36h12c8-8 26-18 26-36 0-17-12-32-32-32z"/><rect x="92" y="132" width="16" height="11" rx="2"/><path d="M95 128v4M105 128v4" stroke="currentColor" stroke-width="2"/>'
+};
+let sid=0;
+function stamp(k,label){
+  const t=TYPES[k],id='s'+(++sid),txt=esc((label||t.name).toUpperCase());
+  return `<svg viewBox="0 0 200 200" style="color:var(--${t.ink})" role="img" aria-label="${esc(t.name)} stamp">
+  <defs><filter id="${id}f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${sid}"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <path id="${id}" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1-142 0"/></defs>
+  <g filter="url(#${id}f)" opacity=".9" fill="currentColor">
+   <circle cx="100" cy="100" r="93" fill="none" stroke="currentColor" stroke-width="5"/>
+   <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1.6"/>
+   <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.6"/>
+   <text font-family="Karla,sans-serif" font-weight="700" font-size="15" letter-spacing="3"><textPath href="#${id}" startOffset="50%" text-anchor="middle">★ ${txt} ★ VISA GRANTED ★</textPath></text>
+   ${GLYPH[t.glyph]}
+  </g></svg>`;
+}
+const miniStamp=k=>stamp(k,'stamped');
+
+/* state */
+let S={name:'',ans:[],i:0},last=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const show=id=>{for(const s of document.querySelectorAll('#book>section'))s.classList.toggle('hidden',s.id!==id);$('#book').scrollIntoView({block:'start',behavior:'smooth'})};
+
+$('#nm').value=store.get('tpp_name')||'';
+$('#start').onclick=()=>{S={name:($('#nm').value.trim()||'Traveller').slice(0,30),ans:[],i:0};store.set('tpp_name',S.name);renderQ();show('quiz')};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#start').click()});
+
+function renderQ(){
+  const q=Q[S.i];
+  $('#pno').textContent=`Page ${S.i+1} of ${Q.length}`;
+  $('#who').textContent=`Passport of ${S.name}`;
+  $('#track').innerHTML=Q.map((_,j)=>`<i class="${j<S.i?'on':j===S.i?'now':''}"></i>`).join('');
+  $('#qtext').textContent=q[0];
+  $('#qhint').textContent=q[2]?'This shapes your budget and trip plan.':'Go with your gut. There are no wrong answers.';
+  $('#opts').innerHTML=q[1].map((o,j)=>`<button class="opt${S.ans[S.i]===j?' picked':''}" data-j="${j}"><span class="let">${'ABCD'[j]}</span><b>${esc(o[0])}</b><span>${esc(o[1])}</span><span class="mini" aria-hidden="true">${S.ans[S.i]===j?miniStamp(topOf(o[2])):''}</span></button>`).join('');
+  $('#back').disabled=S.i===0;
+}
+const topOf=sc=>{let b='E',v=-1;for(const k of ORDER)if((sc[k]||0)>v){v=sc[k]||0;b=k}return b};
+let busy=false;
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||busy)return;
+  const j=+b.dataset.j;S.ans[S.i]=j;busy=true;
+  for(const o of document.querySelectorAll('.opt'))o.classList.remove('picked');
+  b.classList.add('picked');b.querySelector('.mini').innerHTML=miniStamp(topOf(Q[S.i][1][j][2]));
+  setTimeout(()=>{busy=false;if(S.i<Q.length-1){S.i++;renderQ()}else finish()},520);
+});
+$('#back').onclick=()=>{if(S.i>0){S.i--;renderQ()}};
+$('#quit').onclick=()=>show('cover');
+
+function compute(name,ans){
+  const sc={};ORDER.forEach(k=>sc[k]=0);const dim={};
+  ans.forEach((j,i)=>{const q=Q[i],o=q[1][j];for(const k in o[2])sc[k]+=o[2][k];if(q[2])dim[q[2]]=j});
+  const rank=[...ORDER].sort((a,b)=>sc[b]-sc[a]);
+  return {name,sc,type:rank[0],second:rank[1],group:dim.group??1,tier:dim.tier??1,len:dim.len??1,dist:dim.dist??1};
+}
+const round=n=>n<1000?Math.round(n/10)*10:n<10000?Math.round(n/50)*50:Math.round(n/500)*500;
+const usd=n=>'$'+round(n).toLocaleString('en-US');
+const php=n=>'₱'+round(n*FX).toLocaleString('en-US');
+function budget(r){
+  const [dl,dh]=LEN[r.len][1],[rl,rh]=TIER[r.tier][1],[fl,fh]=DIST[r.dist][1];
+  const lo=dl*rl+fl,hi=dh*rh+fh,[gl,gh]=GROUP[r.group][2];
+  return {lo,hi,glo:lo*gl,ghi:hi*gh,gl,gh};
+}
+
+function finish(){
+  last=compute(S.name,S.ans);last.id=null;
+  store.set('tpp_last',last);
+  renderResult(last,true);show('result');
+}
+
+function summaryText(r){
+  const t=TYPES[r.type],b=budget(r),d=t.dest[r.dist*2];
+  return `${r.name}'s Travel Personality: ${t.name}\n"${t.tag}"\nSecond side: ${TYPES[r.second].name}\nBest with: ${GROUP[r.group][0]} (${GROUP[r.group][1]})\nTrip: ${LEN[r.len][0]}, ${TIER[r.tier][0]} style, ${DIST[r.dist][0]}\nBudget per person: ${php(b.lo)}–${php(b.hi)} (${usd(b.lo)}–${usd(b.hi)})\nTop pick: ${d[0]}, ${d[1]}`;
+}
+
+function renderResult(r,anim){
+  const t=TYPES[r.type],t2=TYPES[r.second],b=budget(r);
+  const total=Object.values(r.sc).reduce((a,c)=>a+c,0)||1;
+  const top3=[...ORDER].sort((a,c)=>r.sc[c]-r.sc[a]).slice(0,4);
+  const d=r.dist,picks=[[t.dest[d*2],DLBL[d],true],[t.dest[d*2+1],DLBL[d]]];
+  if(d<3)picks.push([t.dest[(d+1)*2],'Stretch goal: '+DLBL[d+1]]);
+  picks.push([t2.dest[d*2],'From your '+t2.name.replace('The ','')+' side']);
+  const mrzName=r.name.toUpperCase().replace(/[^A-Z]/g,'<').slice(0,20).padEnd(20,'<');
+  const mrz=`P&lt;WND${esc(mrzName)}&lt;&lt;${esc(t.name.toUpperCase().replace(/[^A-Z]/g,'<'))}`.padEnd(60,'<')+`<br>V${r.type}${r.second}${r.tier}${r.len}${r.dist}${r.group}&lt;&lt;WANDERLUST&lt;&lt;${new Date().getFullYear()}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;`;
+  const el=$('#result');
+  el.innerHTML=`
+  <div class="pagehead"><span class="pageno">Visa page</span><span>Passport of ${esc(r.name)}</span></div>
+  <div class="visa">
+    <div class="bigstamp${anim?' anim':''}">${stamp(r.type)}</div>
+    <div>
+      <p class="kicker">${esc(r.name)}, your travel personality is</p>
+      <h1>${esc(t.name)}</h1>
+      <p class="tag">${esc(t.tag)}</p>
+      <p>${esc(t.blurb)}</p>
+      <ul class="loves">${t.loves.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">Budget per person</div><div class="v">${php(b.lo)} – ${php(b.hi)}</div><div class="v2">${usd(b.lo)} – ${usd(b.hi)}, flights included</div></div>
+    <div class="fact"><div class="k">Best travelled</div><div class="v">${esc(GROUP[r.group][0])}</div><div class="v2">${esc(GROUP[r.group][1])}</div></div>
+    <div class="fact"><div class="k">Group budget, all in</div><div class="v">${php(b.glo)} – ${php(b.ghi)}</div><div class="v2">${usd(b.glo)} – ${usd(b.ghi)} for ${b.gl===b.gh?b.gl:b.gl+'–'+b.gh} ${b.gh>1?'people':'person'}</div></div>
+    <div class="fact"><div class="k">Trip shape</div><div class="v">${esc(LEN[r.len][0])}</div><div class="v2">${LEN[r.len][1].join('–')} days · ${esc(TIER[r.tier][0])} style · ${esc(DIST[r.dist][0])}</div></div>
+    <div class="fact wide"><div class="k">Your travel mix</div><div class="mix">${top3.map(k=>`<div class="bar"><span>${esc(TYPES[k].name.replace('The ',''))}</span><span class="t"><i style="width:${Math.round(r.sc[k]/total*100*2.2)}%;max-width:100%;background:var(--${TYPES[k].ink})"></i></span><span class="p">${Math.round(r.sc[k]/total*100)}%</span></div>`).join('')}</div></div>
+  </div>
+  <p class="kicker">Where to go first</p>
+  <h2>Your best-fit trips</h2>
+  <div class="dests">${picks.map(([p,l,top])=>`<div class="dest${top?' top':''}"><div class="lvl">${top?'Top pick · ':''}${esc(l)}</div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}</div>
+  <p><b>Insider tip:</b> ${esc(t.tip)}</p>
+  <p class="muted small" style="margin-top:8px">Budgets are rough planning ranges from Manila: daily costs for your travel style plus a typical return flight, at about ₱${FX} to US$1. Check real fares before booking.</p>
+  <div class="actions">
+    <button class="btn" id="share">${r.id?'Shared on the wall ✓':'Share to the stamp wall'}</button>
+    <button class="btn ghost" id="copy">Copy my result</button>
+    <button class="btn ghost" id="again">Take it again</button>
+    <button class="btn ghost" id="toWall2">See the wall</button>
+  </div>
+  <p class="note" id="rnote">Your result stays private unless you share it.</p>
+  <div class="mrz" aria-hidden="true">${mrz}</div>`;
+  $('#share').disabled=!!r.id;
+  $('#share').onclick=()=>shareIt(r);
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(r));$('#rnote').textContent='Copied. Paste it into any chat.'}catch(e){$('#rnote').textContent='Copy was blocked here. Try a screenshot instead.'}};
+  $('#again').onclick=()=>show('cover');
+  $('#toWall2').onclick=openWall;
+}
+
+/* shared wall: Google Apps Script backend */
+const API=''; // paste your Apps Script web app URL here (ends in /exec)
+let rows=[],sel=new Set(),ready=false,poll=null;
+const mine=()=>store.get('tpp_mine')||{};
+const tok=()=>{let t=store.get('tpp_tok');if(!t){t=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('tpp_tok',t)}return t};
+const post=body=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());
+
+async function shareIt(r){
+  const n=$('#rnote');
+  if(!API){n.textContent='The stamp wall isn\'t connected yet. Use "Copy my result" to share for now.';return}
+  n.textContent='Stamping it on the wall…';
+  const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const doc={id,name:r.name,type:r.type,second:r.second,group:r.group,tier:r.tier,len:r.len,dist:r.dist,sc:r.sc,createdAt:Date.now(),token:tok()};
+  try{const res=await post({action:'add',doc});if(!res.ok)throw 0;
+    const m=mine();m[id]=1;store.set('tpp_mine',m);r.id=id;store.set('tpp_last',r);
+    $('#share').textContent='Shared on the wall ✓';$('#share').disabled=true;n.textContent='Shared. Anyone with this link can see it on the wall.';ready=false}
+  catch(e){n.textContent='Couldn\'t share right now. Check your connection, or use "Copy my result".'}
+}
+
+function openWall(){show('wall');load();clearInterval(poll);poll=setInterval(()=>{if(!$('#wall').classList.contains('hidden'))load(true);else clearInterval(poll)},20000)}
+$('#toWall1').onclick=openWall;
+$('#wallBack').onclick=()=>show(last?'result':'cover');
+$('#wallTake').onclick=()=>show('cover');
+
+async function load(quiet){
+  const box=$('#wallList');
+  if(!API){box.innerHTML='<div class="empty">The stamp wall isn\'t connected yet. Results can still be shared with "Copy my result".</div>';return}
+  if(!quiet&&!ready)box.innerHTML='<div class="empty">Opening the wall…</div>';
+  try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+    const res=await fetch(API+'?t='+Date.now(),{signal:ctl.signal}).then(r=>r.json());clearTimeout(t);
+    rows=(res.rows||[]).filter(x=>x&&TYPES[x.type]).sort((a,b)=>b.createdAt-a.createdAt);ready=true;draw();
+  }catch(e){if(!ready)box.innerHTML='<div class="empty">Couldn\'t open the wall right now. Check your connection and try again.</div>'}
+}
+
+function draw(){
+  const box=$('#wallList');
+  if(!rows.length){box.innerHTML='<div class="empty">No stamps yet. Finish the quiz and tap "Share to the stamp wall" to be the first.</div>';$('#together').innerHTML='';return}
+  for(const id of [...sel])if(!rows.find(r=>r.id===id))sel.delete(id);
+  box.innerHTML='<div class="cards">'+rows.map(r=>{const t=TYPES[r.type],b=budget(r);
+    return `<div class="card${sel.has(r.id)?' sel':''}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-pressed="${sel.has(r.id)}">
+    ${stamp(r.type)}<div><div class="n">${esc(r.name)}</div><div class="d">${esc(t.name)}</div><div class="d">${esc(TIER[r.tier]?.[0])} · ${php(b.lo)}+ pp</div></div>
+    ${mine()[r.id]?`<button class="x" data-del="${esc(r.id)}" aria-label="Remove my stamp">×</button>`:''}</div>`}).join('')+'</div>';
+  drawTogether();
+}
+
+$('#wallList').addEventListener('click',async e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){e.stopPropagation();const id=del.dataset.del;try{const res=await post({action:'delete',id,token:tok()});if(res.ok){const m=mine();delete m[id];store.set('tpp_mine',m);rows=rows.filter(x=>x.id!==id);draw()}}catch(err){}return}
+  const c=e.target.closest('.card');if(!c)return;
+  const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);draw();
+});
+$('#wallList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();e.target.click()}});
+
+function drawTogether(){
+  const box=$('#together'),ps=rows.filter(r=>sel.has(r.id));
+  if(ps.length<2){box.innerHTML=ps.length?'<p class="muted small" style="margin-top:16px">Pick at least one more person to plan together.</p>':'';return}
+  const sc={};ORDER.forEach(k=>sc[k]=ps.reduce((a,p)=>a+((p.sc||{})[k]||0),0));
+  const rank=[...ORDER].sort((a,b)=>sc[b]-sc[a]),t=TYPES[rank[0]];
+  const g={type:rank[0],tier:Math.min(...ps.map(p=>p.tier)),len:Math.min(...ps.map(p=>p.len)),dist:Math.min(...ps.map(p=>p.dist)),group:0};
+  const b=budget(g),d=t.dest[g.dist*2],d2=TYPES[rank[1]].dest[g.dist*2];
+  box.innerHTML=`<div class="together"><p class="kicker">Trip for ${ps.map(p=>esc(p.name)).join(', ')}</p>
+  <h3>Your group is ${esc(t.name)}, with a ${esc(TYPES[rank[1]].name.replace('The ',''))} streak</h3>
+  <p style="margin:8px 0">Go to <b>${esc(d[0])}</b>: ${esc(d[1])} Backup plan: <b>${esc(d2[0])}</b>.</p>
+  <p class="small">A budget everyone is comfortable with: <b>${php(b.lo)} – ${php(b.hi)}</b> per person (${usd(b.lo)} – ${usd(b.hi)}), ${esc(TIER[g.tier][0])} style, ${esc(LEN[g.len][0].toLowerCase())}, ${esc(DIST[g.dist][0])}. Built on the most cautious answers in the group so nobody is stretched.</p></div>`;
+}
+
+/* restore last result */
+const saved=store.get('tpp_last');
+if(saved&&TYPES[saved.type]&&saved.sc){last=saved;const l=document.createElement('button');l.className='link';l.textContent=`Reopen ${saved.name}'s last result`;l.onclick=()=>{renderResult(last,false);show('result')};$('#toWall1').after(l)}
+}
+</script>
+</body>
+</html>
